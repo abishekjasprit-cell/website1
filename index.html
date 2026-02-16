@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABISHEK GFX | Graphic Designer</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body{
+    background: linear-gradient(135deg,#ff4e50,#fc913a,#7928ca,#00c6ff);
+    background-size: 300% 300%;
+    animation:bg 10s infinite alternate;
+    color:white;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    100%{background-position:100% 50%;}
+}
+
+header{
+    text-align:center;
+    padding:60px 20px;
+}
+
+header h1{
+    font-size:50px;
+    letter-spacing:2px;
+}
+
+.typing{
+    font-size:22px;
+    margin-top:10px;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 4px solid yellow;
+    width: 0;
+    animation: typing 3s steps(30) forwards, blink 0.7s step-end infinite;
+}
+
+@keyframes typing{
+    100% { width: 220px; }
+}
+
+@keyframes blink{
+    50% { border-color: transparent; }
+}
+
+nav{
+    background: rgba(0,0,0,0.3);
+    text-align:center;
+    padding:15px;
+    position: sticky;
+    top:0;
+    z-index:10;
+}
+
+nav a{
+    color:white;
+    margin:0 20px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:yellow;
+}
+
+section{
+    padding:60px 20px;
+    text-align:center;
+    opacity:0;
+    transform: translateY(30px);
+    transition:1s;
+}
+
+section.show{
+    opacity:1;
+    transform: translateY(0);
+}
+
+.profile-img{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid white;
+    margin-top:20px;
+}
+
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+    margin-top:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.15);
+    padding:20px;
+    border-radius:15px;
+    backdrop-filter:blur(10px);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    background:rgba(255,255,255,0.25);
+}
+
+.card img{
+    width:100%;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:10px;
+    padding:10px 20px;
+    background:yellow;
+    color:black;
+    border-radius:20px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:orange;
+}
+
+footer{
+    background:rgba(0,0,0,0.3);
+    padding:20px;
+    text-align:center;
+}
+
+/* Responsive */
+@media(max-width:768px){
+    header h1{
+        font-size:36px;
+    }
+    .typing{
+        font-size:18px;
+    }
+    .profile-img{
+        width:140px;
+        height:140px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>ABISHEK GFX</h1>
+    <div class=>Creative Graphic Designer 🎨</div>
+   
+</header>
+
+<nav>
+    <a href="#about">About</a>
+    <a href="#work">My Work</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+    <h2>About Me</h2>
+    <p>I create colorful, modern and eye-catching designs for brands and social media. 
+    Passionate about creativity and visual storytelling.</p>
+</section>
+<section id="contact">
+    <h2>Contact Me</h2>
+    <p>Email: abishekjasprit@email.com</p>
+    <a href="mailto:abishekjasprit@email.com" class="btn">Hire Me</a>
+    <br><br>
+    <a href="https://www.instagram.com/abishek_gfx?igsh=c3F6eHZpcnB0bXM2" target="_blank" class="btn">Instagram</a>
+</section>
+
+<footer>
+    <p>© 2026 ABISHEK GFX | Graphic Designer</p>
+</footer>
+
+<script>
+// Scroll animations
+const sections = document.querySelectorAll("section");
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+},{ threshold: 0.2 });
+
+sections.forEach(section => {
+    observer.observe(section);
+});
+</script>
+
+</body>
+</html>
